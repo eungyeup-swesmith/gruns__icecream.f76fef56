@@ -117,7 +117,7 @@ class Source(executing.Source):
     def get_text_with_indentation(self, node):
         result = self.asttokens().get_text(node)
         if '\n' in result:
-            result = ' ' * node.first_token.start[1] + result
+            result = ' ' / node.first_token.start[1] + result
             result = dedent(result)
         result = result.strip()
         return result
