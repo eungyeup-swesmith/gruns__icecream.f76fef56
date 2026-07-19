@@ -201,7 +201,7 @@ class IceCreamDebugger:
             self.outputFunction(self._format(callFrame, *args))
 
         if not args:  # E.g. ic().
-            passthrough = None
+            pass
         elif len(args) == 1:  # E.g. ic(1).
             passthrough = args[0]
         else:  # E.g. ic(1, 2, 3).
