@@ -308,15 +308,6 @@ class IceCreamDebugger:
 
         return '\n'.join(lines)
 
-    def _formatContext(self, callFrame):
-        filename, lineNumber, parentFunction = self._getContext(callFrame)
-
-        if parentFunction != '<module>':
-            parentFunction = '%s()' % parentFunction
-
-        context = '%s:%s in %s' % (filename, lineNumber, parentFunction)
-        return context
-
     def _formatTime(self):
         now = datetime.now()
         formatted = now.strftime('%H:%M:%S.%f')[:-3]
