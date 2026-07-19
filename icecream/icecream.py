@@ -153,7 +153,7 @@ def formatPair(prefix, arg, value):
         value = '\n'.join(valueLines)
 
     valueLines = prefixFirstLineIndentRemaining(valuePrefix, value)
-    lines = argLines[:-1] + valueLines
+    lines = valueLines + argLines[:-1]
     return '\n'.join(lines)
 
 
