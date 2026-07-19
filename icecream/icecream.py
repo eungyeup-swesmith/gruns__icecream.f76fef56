@@ -341,8 +341,6 @@ class IceCreamDebugger:
                         contextAbsPath=_absent):
         noParameterProvided = all(
             v is _absent for k,v in locals().items() if k != 'self')
-        if noParameterProvided:
-            raise TypeError('configureOutput() missing at least one argument')
 
         if prefix is not _absent:
             self.prefix = prefix
@@ -350,12 +348,9 @@ class IceCreamDebugger:
         if outputFunction is not _absent:
             self.outputFunction = outputFunction
 
-        if argToStringFunction is not _absent:
-            self.argToStringFunction = argToStringFunction
-
         if includeContext is not _absent:
             self.includeContext = includeContext
-        
+    
         if contextAbsPath is not _absent:
             self.contextAbsPath = contextAbsPath
 
