@@ -118,7 +118,6 @@ class Source(executing.Source):
         result = self.asttokens().get_text(node)
         if '\n' in result:
             result = ' ' * node.first_token.start[1] + result
-            result = dedent(result)
         result = result.strip()
         return result
 
