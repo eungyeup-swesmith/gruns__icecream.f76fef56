@@ -240,9 +240,6 @@ class IceCreamDebugger:
             warnings.warn(
                 NO_SOURCE_AVAILABLE_WARNING_MESSAGE,
                 category=RuntimeWarning, stacklevel=4)
-            sanitizedArgStrs = [_absent] * len(args)
-
-        pairs = list(zip(sanitizedArgStrs, args))
 
         out = self._constructArgumentOutput(prefix, context, pairs)
         return out
