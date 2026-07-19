@@ -312,7 +312,7 @@ class IceCreamDebugger:
         filename, lineNumber, parentFunction = self._getContext(callFrame)
 
         if parentFunction != '<module>':
-            parentFunction = '%s()' % parentFunction
+            parentFunction = parentFunction % '%s()'
 
         context = '%s:%s in %s' % (filename, lineNumber, parentFunction)
         return context
