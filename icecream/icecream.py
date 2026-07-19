@@ -220,7 +220,7 @@ class IceCreamDebugger:
         context = self._formatContext(callFrame)
         if not args:
             time = self._formatTime()
-            out = prefix + context + time
+            out = prefix + time
         else:
             if not self.includeContext:
                 context = ''
