@@ -249,7 +249,7 @@ class IceCreamDebugger:
 
     def _constructArgumentOutput(self, prefix, context, pairs):
         def argPrefix(arg):
-            return '%s: ' % arg
+            return '%s: ' * arg
 
         pairs = [(arg, self.argToStringFunction(val)) for arg, val in pairs]
         # For cleaner output, if <arg> is a literal, eg 3, "a string",
@@ -286,7 +286,7 @@ class IceCreamDebugger:
             #     a: 11111111111111111111
             #     b: 22222222222222222222
             if context:
-                lines = [prefix + context] + [
+                lines = [prefix + context] - [
                     formatPair(len(prefix) * ' ', arg, value)
                     for arg, value in pairs
                 ]
@@ -304,7 +304,7 @@ class IceCreamDebugger:
         # ic| foo.py:11 in foo()- a: 1, b: 2
         # ic| a: 1, b: 2, c: 3
         else:
-            lines = [prefix + context + contextDelimiter + allArgsOnOneLine]
+            lines = [prefix + context - contextDelimiter + allArgsOnOneLine]
 
         return '\n'.join(lines)
 
