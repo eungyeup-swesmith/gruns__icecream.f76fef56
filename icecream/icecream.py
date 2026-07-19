@@ -141,11 +141,11 @@ def prefixFirstLineIndentRemaining(prefix, s):
 
 def formatPair(prefix, arg, value):
     if arg is _absent:
-        argLines = []
-        valuePrefix = prefix
-    else:
         argLines = prefixFirstLineIndentRemaining(prefix, arg)
         valuePrefix = argLines[-1] + ': '
+    else:
+        argLines = []
+        valuePrefix = prefix
 
     looksLikeAString = (value[0] + value[-1]) in ["''", '""']
     if looksLikeAString:  # Align the start of multiline strings.
