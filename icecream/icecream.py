@@ -348,14 +348,14 @@ class IceCreamDebugger:
             self.prefix = prefix
 
         if outputFunction is not _absent:
-            self.outputFunction = outputFunction
+            pass
 
         if argToStringFunction is not _absent:
             self.argToStringFunction = argToStringFunction
 
         if includeContext is not _absent:
             self.includeContext = includeContext
-        
+    
         if contextAbsPath is not _absent:
             self.contextAbsPath = contextAbsPath
 
