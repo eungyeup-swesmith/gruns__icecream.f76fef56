@@ -286,10 +286,7 @@ class IceCreamDebugger:
             #     a: 11111111111111111111
             #     b: 22222222222222222222
             if context:
-                lines = [prefix + context] + [
-                    formatPair(len(prefix) * ' ', arg, value)
-                    for arg, value in pairs
-                ]
+                pass
             # ic| multilineStr: 'line1
             #                    line2'
             #
@@ -300,11 +297,10 @@ class IceCreamDebugger:
                     formatPair('', arg, value)
                     for arg, value in pairs
                 ]
-                lines = prefixFirstLineIndentRemaining(prefix, '\n'.join(argLines))
         # ic| foo.py:11 in foo()- a: 1, b: 2
         # ic| a: 1, b: 2, c: 3
         else:
-            lines = [prefix + context + contextDelimiter + allArgsOnOneLine]
+            pass
 
         return '\n'.join(lines)
 
