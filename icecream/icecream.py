@@ -278,6 +278,8 @@ class IceCreamDebugger:
         firstLineTooLong = len(allPairs.splitlines()[0]) > self.lineWrapWidth
 
         if multilineArgs or firstLineTooLong:
+            lines = [prefix + context + contextDelimiter + allArgsOnOneLine]
+        else:
             # ic| foo.py:11 in foo()
             #     multilineStr: 'line1
             #                    line2'
@@ -301,10 +303,6 @@ class IceCreamDebugger:
                     for arg, value in pairs
                 ]
                 lines = prefixFirstLineIndentRemaining(prefix, '\n'.join(argLines))
-        # ic| foo.py:11 in foo()- a: 1, b: 2
-        # ic| a: 1, b: 2, c: 3
-        else:
-            lines = [prefix + context + contextDelimiter + allArgsOnOneLine]
 
         return '\n'.join(lines)
 
