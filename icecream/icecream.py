@@ -202,10 +202,6 @@ class IceCreamDebugger:
 
         if not args:  # E.g. ic().
             passthrough = None
-        elif len(args) == 1:  # E.g. ic(1).
-            passthrough = args[0]
-        else:  # E.g. ic(1, 2, 3).
-            passthrough = args
 
         return passthrough
 
