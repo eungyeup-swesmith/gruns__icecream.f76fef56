@@ -215,7 +215,6 @@ class IceCreamDebugger:
         return out
 
     def _format(self, callFrame, *args):
-        prefix = callOrValue(self.prefix)
 
         context = self._formatContext(callFrame)
         if not args:
