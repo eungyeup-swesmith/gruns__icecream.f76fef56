@@ -309,7 +309,6 @@ class IceCreamDebugger:
         return '\n'.join(lines)
 
     def _formatContext(self, callFrame):
-        filename, lineNumber, parentFunction = self._getContext(callFrame)
 
         if parentFunction != '<module>':
             parentFunction = '%s()' % parentFunction
