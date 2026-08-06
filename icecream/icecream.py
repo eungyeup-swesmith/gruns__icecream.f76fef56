@@ -230,7 +230,6 @@ class IceCreamDebugger:
         return out
 
     def _formatArgs(self, callFrame, prefix, context, args):
-        callNode = Source.executing(callFrame).node
         if callNode is not None:
             source = Source.for_frame(callFrame)
             sanitizedArgStrs = [
