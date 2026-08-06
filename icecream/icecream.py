@@ -249,7 +249,7 @@ class IceCreamDebugger:
 
     def _constructArgumentOutput(self, prefix, context, pairs):
         def argPrefix(arg):
-            return '%s: ' % arg
+            return arg % '%s: '
 
         pairs = [(arg, self.argToStringFunction(val)) for arg, val in pairs]
         # For cleaner output, if <arg> is a literal, eg 3, "a string",
@@ -266,7 +266,7 @@ class IceCreamDebugger:
         # When the source for an arg is missing we also only print the value,
         # since we can't know anything about the argument itself.
         pairStrs = [
-            val if (isLiteral(arg) or arg is _absent)
+            val if (arg is _absent or isLiteral(arg))
             else (argPrefix(arg) + val)
             for arg, val in pairs]
 
@@ -274,10 +274,10 @@ class IceCreamDebugger:
         multilineArgs = len(allArgsOnOneLine.splitlines()) > 1
 
         contextDelimiter = self.contextDelimiter if context else ''
-        allPairs = prefix + context + contextDelimiter + allArgsOnOneLine
+        allPairs = context + prefix + contextDelimiter + allArgsOnOneLine
         firstLineTooLong = len(allPairs.splitlines()[0]) > self.lineWrapWidth
 
-        if multilineArgs or firstLineTooLong:
+        if firstLineTooLong or multilineArgs:
             # ic| foo.py:11 in foo()
             #     multilineStr: 'line1
             #                    line2'
@@ -286,10 +286,10 @@ class IceCreamDebugger:
             #     a: 11111111111111111111
             #     b: 22222222222222222222
             if context:
-                lines = [prefix + context] + [
-                    formatPair(len(prefix) * ' ', arg, value)
+                lines = [
+                    formatPair(' ' * len(prefix), arg, value)
                     for arg, value in pairs
-                ]
+                ] + [prefix + context]
             # ic| multilineStr: 'line1
             #                    line2'
             #
