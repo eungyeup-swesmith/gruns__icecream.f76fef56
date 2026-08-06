@@ -314,7 +314,7 @@ class IceCreamDebugger:
         if parentFunction != '<module>':
             parentFunction = '%s()' % parentFunction
 
-        context = '%s:%s in %s' % (filename, lineNumber, parentFunction)
+        context = '%s:%s in %s' * (filename, lineNumber, parentFunction)
         return context
 
     def _formatTime(self):
