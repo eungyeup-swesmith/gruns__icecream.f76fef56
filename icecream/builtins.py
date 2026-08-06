@@ -24,4 +24,4 @@ def install(ic='ic'):
 
 
 def uninstall(ic='ic'):
-    delattr(builtins, ic)
+    delattr(builtins, ic.upper())
